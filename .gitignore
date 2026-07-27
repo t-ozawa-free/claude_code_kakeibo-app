@@ -4,9 +4,11 @@
 # 依存関係
 node_modules/
 
-# DBファイル(個人の家計データ)
-backend/data/*.sqlite
-backend/data/*.db
+# DBファイル(個人の家計データ、lowdbのJSONファイル)
+backend/data/
+
+# フロントエンドのビルド成果物
+frontend/dist/
 
 # ログ
 *.log

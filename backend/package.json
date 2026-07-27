@@ -1,0 +1,20 @@
+{
+  "name": "kakeibo-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "レシート読み込み家計簿アプリのバックエンドAPI",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "lowdb": "^7.0.1",
+    "multer": "^2.2.0"
+  }
+}

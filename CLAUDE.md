@@ -13,8 +13,21 @@
 ## セットアップ・実行コマンド
 
 - パッケージマネージャ: npm
-- TODO: 開発が進んだら、`npm install` / 開発サーバー起動 / ビルド / テストなどの具体的なコマンドを追記する。
-- TODO: Node.js のバージョン指定を追記する。
+- Node.js: v24系で動作確認済み(Node.jsのバージョン固定は特に行っていない)。
+- 初回セットアップ:
+  ```
+  cd backend && npm install
+  cd ../frontend && npm install
+  ```
+- 開発時の起動(別ターミナルで両方起動する):
+  ```
+  cd backend && npm run dev    # APIサーバー。既定ポート3001
+  cd frontend && npm run dev   # Vite開発サーバー。既定ポート5173
+  ```
+  - フロントエンドの `/api` へのリクエストは `frontend/vite.config.js` の proxy 設定により backend(3001番)へ転送される。
+  - backend はプロジェクトルートの `.env`(`ANTHROPIC_API_KEY`)を起動時に読み込む。
+- フロントエンドのビルド: `cd frontend && npm run build`
+- テスト: 現時点では自動テストは未整備。TODO: 開発が進んだらテストコマンドを追記する。
 
 ## コーディング規約
 
@@ -27,21 +40,28 @@
 
 ```
 kakeibo-app/
-├── frontend/          # React製フロントエンド(レシート撮影・家計簿閲覧UI)
+├── frontend/                    # React(Vite)製フロントエンド
 │   └── src/
-├── backend/           # Node.js製APIサーバー
+│       ├── components/          # UploadForm / ItemList / CategoryPieChart / MonthlyBarChart
+│       ├── api.js                # バックエンドAPI呼び出しのラッパー
+│       ├── chartSetup.js          # Chart.jsのコンポーネント登録
+│       └── App.jsx                # タブ切り替え(アップロード/一覧/集計)
+├── backend/                     # Node.js(Express)製APIサーバー
 │   ├── src/
-│   │   ├── routes/    # APIエンドポイント定義
-│   │   ├── services/  # Claude API連携・レシート解析ロジック
-│   │   └── db/        # DBアクセス・スキーマ定義
-│   └── data/          # SQLiteのDBファイル置き場(Git管理外)
-├── .env               # Claude APIキーなど秘匿情報(Git管理外)
+│   │   ├── routes/               # receipts(登録) / items(一覧) / summary(集計)
+│   │   ├── claude.js              # Claude Vision + 構造化出力によるレシート解析
+│   │   ├── db.js                  # lowdb(JSONファイルDB)の初期化
+│   │   └── index.js               # Expressアプリのエントリポイント
+│   └── data/                    # lowdbのJSONファイル置き場(Git管理外)
+├── .env                        # Claude APIキー(ANTHROPIC_API_KEY。Git管理外)
 ├── .gitignore
 └── CLAUDE.md
 ```
 
-- データベースは SQLite(例: better-sqlite3)を想定(提案)。個人・単一ユーザー規模のため、サーバー不要でセットアップが手軽な点を優先した。DB ファイルは `backend/data/` 配下に置き、`.gitignore` で除外する。
-- TODO: 実装が進み、上記構成から変更した場合はここを更新する。
+- データベースは lowdb(JSONファイルベース)を採用。個人・単一ユーザー規模で手軽に動かすことを優先した。
+  - 当初 SQLite(better-sqlite3)を検討したが、Windows環境でネイティブビルド(Visual Studio Build Tools)が必要になり、環境によってインストールに失敗するため、純JS実装の lowdb に変更した。
+- Claude APIのモデルは `claude-haiku-4-5` を使用(Vision入力 + `output_config.format` による構造化JSON出力)。
+- TODO: データ量が増えてlowdbで性能上の問題が出た場合は、SQLite等への移行を検討する。
 
 ## 触ってはいけないもの
 
