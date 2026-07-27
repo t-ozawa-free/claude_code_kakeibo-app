@@ -1,0 +1,15 @@
+# 環境変数(Claude APIキーなど秘匿情報)
+.env
+
+# 依存関係
+node_modules/
+
+# DBファイル(個人の家計データ)
+backend/data/*.sqlite
+backend/data/*.db
+
+# ログ
+*.log
+
+# OS/エディタ
+.DS_Store
