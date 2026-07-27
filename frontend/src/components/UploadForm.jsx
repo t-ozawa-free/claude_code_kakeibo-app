@@ -51,6 +51,16 @@ export default function UploadForm({ onUploaded }) {
 
       {error && <p className="error">{error}</p>}
 
+      {result?.warnings?.length > 0 && (
+        <ul className="warning-list">
+          {result.warnings.map((warning, i) => (
+            <li key={i} className="warning">
+              ⚠ {warning.message}
+            </li>
+          ))}
+        </ul>
+      )}
+
       {result && (
         <div className="result">
           <h3>解析結果</h3>

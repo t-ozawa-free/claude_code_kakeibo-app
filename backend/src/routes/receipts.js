@@ -4,6 +4,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { db } from '../db.js';
 import { extractReceipt } from '../claude.js';
+import { buildReceiptWarnings } from '../validation.js';
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -40,6 +41,7 @@ router.post('/', upload.single('image'), async (req, res) => {
   }
 
   const extracted = await extractReceipt(req.file.buffer, mediaType);
+  const warnings = buildReceiptWarnings(extracted, db.data.receipts);
 
   const receiptId = randomUUID();
   const createdAt = new Date().toISOString();
@@ -66,7 +68,7 @@ router.post('/', upload.single('image'), async (req, res) => {
   db.data.items.push(...items);
   await db.write();
 
-  res.status(201).json({ receipt, items });
+  res.status(201).json({ receipt, items, warnings });
 });
 
 export default router;

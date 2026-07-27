@@ -55,6 +55,21 @@ nav button.active {
   color: #ff6b6b;
 }
 
+.warning-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.warning-list .warning {
+  color: #b45309;
+  background: #fef3c7;
+  border: 1px solid #f5c453;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
